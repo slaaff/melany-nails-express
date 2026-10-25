@@ -1,0 +1,274 @@
+/**
+ * MELANY R. | DESIGNER DE UNHAS - JAVASCRIPT EXPRESS
+ * Funcionalidades: Menu responsivo acessível, Lightbox da galeria,
+ * Filtros de portfólio, FAQ Accordion acessível e Scroll Spy.
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+
+  /* --------------------------------------------------------------------------
+     1. CABEÇALHO COM ESTADO DE ROLAGEM
+     -------------------------------------------------------------------------- */
+  const header = document.querySelector('.site-header');
+  
+  const handleScroll = () => {
+    if (window.scrollY > 20) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
+  /* --------------------------------------------------------------------------
+     2. MENU MOBILE RESPONSIVO & ACESSIBILIDADE
+     -------------------------------------------------------------------------- */
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navMenu = document.querySelector('.nav-menu');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  if (menuToggle && navMenu) {
+    const toggleMenu = (open) => {
+      const isExpanded = open !== undefined ? open : menuToggle.getAttribute('aria-expanded') === 'true';
+      const newState = !isExpanded;
+
+      menuToggle.setAttribute('aria-expanded', String(newState));
+      menuToggle.classList.toggle('is-active', newState);
+      navMenu.classList.toggle('is-active', newState);
+
+      if (newState) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    };
+
+    menuToggle.addEventListener('click', () => toggleMenu());
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (navMenu.classList.contains('is-active')) {
+          toggleMenu(false);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('is-active')) {
+        toggleMenu(false);
+        menuToggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        navMenu.classList.contains('is-active') &&
+        !navMenu.contains(e.target) &&
+        !menuToggle.contains(e.target)
+      ) {
+        toggleMenu(false);
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     3. FILTRO DA GALERIA DE TRABALHOS
+     -------------------------------------------------------------------------- */
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const galleryItems = document.querySelectorAll('.galeria-item');
+
+  if (filterButtons.length > 0 && galleryItems.length > 0) {
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filterValue = btn.getAttribute('data-filter') || 'all';
+
+        galleryItems.forEach(item => {
+          const category = item.getAttribute('data-category') || '';
+          if (filterValue === 'all' || category.includes(filterValue)) {
+            item.style.display = 'block';
+            item.style.animation = 'fadeIn 0.35s ease forwards';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     4. LIGHTBOX MODAL (ACESSIBILIDADE, ZOOM, TECLADO)
+     -------------------------------------------------------------------------- */
+  const lightbox = document.getElementById('lightbox-modal');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxCategory = document.getElementById('lightbox-category');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+
+  let currentGalleryIndex = 0;
+  let visibleGalleryItems = [];
+  let lastFocusedElement = null;
+
+  const updateVisibleItems = () => {
+    visibleGalleryItems = Array.from(galleryItems).filter(item => item.style.display !== 'none');
+  };
+
+  const showLightboxItem = (index) => {
+    updateVisibleItems();
+    if (visibleGalleryItems.length === 0) return;
+
+    if (index < 0) {
+      currentGalleryIndex = visibleGalleryItems.length - 1;
+    } else if (index >= visibleGalleryItems.length) {
+      currentGalleryIndex = 0;
+    } else {
+      currentGalleryIndex = index;
+    }
+
+    const currentItem = visibleGalleryItems[currentGalleryIndex];
+    const imgEl = currentItem.querySelector('img');
+    const titleEl = currentItem.querySelector('.galeria-item-title');
+    const tagEl = currentItem.querySelector('.galeria-tag');
+
+    if (lightboxImg && imgEl) {
+      lightboxImg.src = imgEl.src;
+      lightboxImg.alt = imgEl.alt || 'Foto do trabalho';
+    }
+    if (lightboxTitle) {
+      lightboxTitle.textContent = titleEl ? titleEl.textContent : 'Trabalho Melany R.';
+    }
+    if (lightboxCategory) {
+      lightboxCategory.textContent = tagEl ? tagEl.textContent : 'Design de Unhas';
+    }
+  };
+
+  const openLightbox = (item) => {
+    updateVisibleItems();
+    currentGalleryIndex = visibleGalleryItems.indexOf(item);
+    if (currentGalleryIndex === -1) currentGalleryIndex = 0;
+
+    lastFocusedElement = document.activeElement;
+    showLightboxItem(currentGalleryIndex);
+
+    if (lightbox) {
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      lightboxClose?.focus();
+    }
+  };
+
+  const closeLightbox = () => {
+    if (lightbox) {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocusedElement) {
+        lastFocusedElement.focus();
+      }
+    }
+  };
+
+  galleryItems.forEach(item => {
+    item.addEventListener('click', () => openLightbox(item));
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(item);
+      }
+    });
+  });
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightboxPrev?.addEventListener('click', () => showLightboxItem(currentGalleryIndex - 1));
+  lightboxNext?.addEventListener('click', () => showLightboxItem(currentGalleryIndex + 1));
+
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox || !lightbox.classList.contains('is-open')) return;
+
+    if (e.key === 'Escape') {
+      closeLightbox();
+    } else if (e.key === 'ArrowLeft') {
+      showLightboxItem(currentGalleryIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      showLightboxItem(currentGalleryIndex + 1);
+    }
+  });
+
+  /* --------------------------------------------------------------------------
+     5. FAQ ACCORDION (TOTALMENTE ACESSÍVEL ARIA)
+     -------------------------------------------------------------------------- */
+  const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+  accordionHeaders.forEach(headerBtn => {
+    headerBtn.addEventListener('click', () => {
+      const isExpanded = headerBtn.getAttribute('aria-expanded') === 'true';
+      const parentItem = headerBtn.closest('.accordion-item');
+      const body = parentItem?.querySelector('.accordion-body');
+
+      accordionHeaders.forEach(otherHeader => {
+        if (otherHeader !== headerBtn) {
+          otherHeader.setAttribute('aria-expanded', 'false');
+          const otherParent = otherHeader.closest('.accordion-item');
+          otherParent?.classList.remove('is-active');
+          const otherBody = otherParent?.querySelector('.accordion-body');
+          if (otherBody) otherBody.style.maxHeight = null;
+        }
+      });
+
+      if (!isExpanded) {
+        headerBtn.setAttribute('aria-expanded', 'true');
+        parentItem?.classList.add('is-active');
+        if (body) {
+          body.style.maxHeight = body.scrollHeight + 'px';
+        }
+      } else {
+        headerBtn.setAttribute('aria-expanded', 'false');
+        parentItem?.classList.remove('is-active');
+        if (body) {
+          body.style.maxHeight = null;
+        }
+      }
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+     6. SCROLL SPY / NAVEGAÇÃO ATIVA
+     -------------------------------------------------------------------------- */
+  const sections = document.querySelectorAll('section[id]');
+
+  const highlightNav = () => {
+    const scrollPos = window.scrollY + 120;
+
+    sections.forEach(sec => {
+      const top = sec.offsetTop;
+      const height = sec.offsetHeight;
+      const id = sec.getAttribute('id');
+
+      if (scrollPos >= top && scrollPos < top + height) {
+        navLinks.forEach(link => {
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+    });
+  };
+
+  window.addEventListener('scroll', highlightNav, { passive: true });
+});

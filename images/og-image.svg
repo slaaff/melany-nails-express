@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="ogGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F5" />
+      <stop offset="50%" stop-color="#F0E5D8" />
+      <stop offset="100%" stop-color="#E3D2C1" />
+    </linearGradient>
+    <linearGradient id="ogGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#AA822A" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogGrad)" />
+  <rect x="30" y="30" width="1140" height="570" rx="24" fill="none" stroke="url(#ogGold)" stroke-width="2" />
+
+  <text x="600" y="180" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="700" fill="#AA822A" text-anchor="middle" letter-spacing="4">JOÃO PESSOA - PB | RANGEL</text>
+  <text x="600" y="260" font-family="'Playfair Display', Georgia, serif" font-size="56" font-weight="700" fill="#2B2523" text-anchor="middle">Melany R. | Designer de Unhas</text>
+  <text x="600" y="330" font-family="'Playfair Display', Georgia, serif" font-size="32" font-style="italic" fill="#5A4D41" text-anchor="middle">&ldquo;Não se deixe para depois!&rdquo;</text>
+  
+  <text x="600" y="410" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" fill="#423934" text-anchor="middle">Alongamento Molde F1 &bull; Banho de Gel &bull; P&eacute; em Gel &bull; Esmalta&ccedil;&atilde;o em Gel</text>
+
+  <g transform="translate(600, 490)">
+    <rect x="-170" y="-24" width="340" height="48" rx="24" fill="#2B2523" />
+    <text font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="600" fill="#FAF8F5" text-anchor="middle" dominant-baseline="central">Agendamentos: (83) 99377-9382</text>
+  </g>
+</svg>

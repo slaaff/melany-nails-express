@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 850" width="100%" height="100%">
+  <defs>
+    <linearGradient id="aboutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF6F2" />
+      <stop offset="50%" stop-color="#EFE5DA" />
+      <stop offset="100%" stop-color="#E0D0C0" />
+    </linearGradient>
+    <linearGradient id="aboutGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#A67C1E" />
+    </linearGradient>
+  </defs>
+  <rect width="700" height="850" fill="url(#aboutGrad)" />
+  <rect x="25" y="25" width="650" height="800" rx="20" fill="none" stroke="url(#aboutGold)" stroke-width="2" stroke-dasharray="6 6" opacity="0.6" />
+
+  <g transform="translate(350, 310)">
+    <circle cx="0" cy="0" r="130" fill="#FFFFFF" stroke="url(#aboutGold)" stroke-width="3" />
+    <path d="M0 -70 C-35 -70 -55 -40 -55 0 C-55 45 -25 70 0 70 C25 70 55 45 55 0 C55 -40 35 -70 0 -70 Z" fill="#E5D6C7" />
+    <path d="M-75 125 C-75 80 -40 60 0 60 C40 60 75 80 75 125 Z" fill="#D9C5B2" />
+    <circle cx="80" cy="80" r="32" fill="#2B2523" stroke="#FFFFFF" stroke-width="3" />
+    <rect x="66" y="70" width="28" height="20" rx="4" fill="#FAF8F5" />
+    <circle cx="80" cy="80" r="5" fill="#2B2523" />
+    <circle cx="89" cy="74" r="1.5" fill="#D4AF37" />
+  </g>
+
+  <text x="350" y="515" font-family="'Playfair Display', Georgia, serif" font-size="34" font-weight="700" fill="#2B2523" text-anchor="middle">Melany R.</text>
+  <text x="350" y="555" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="16" font-weight="700" fill="#A67C1E" text-anchor="middle" letter-spacing="3">DESIGNER DE UNHAS</text>
+  <text x="350" y="605" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="17" fill="#5A4D41" text-anchor="middle">Foto de Apresentação Profissional</text>
+  
+  <g transform="translate(350, 660)">
+    <rect x="-175" y="-18" width="350" height="36" rx="18" fill="#2B2523" />
+    <text font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="600" fill="#FAF8F5" text-anchor="middle" dominant-baseline="central">Substitua por: images/melany-foto.jpg</text>
+  </g>
+
+  <text x="350" y="750" font-family="'Playfair Display', Georgia, serif" font-size="17" font-style="italic" fill="#8C7E75" text-anchor="middle">&ldquo;Não se deixe para depois!&rdquo;</text>
+</svg>
