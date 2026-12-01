@@ -126,8 +126,24 @@ button {
 }
 
 /* Utilitários de Seção */
+section[id],
+footer[id] {
+  scroll-margin-top: 84px;
+}
+
 .section {
   padding: 65px 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .section-alt {
@@ -289,13 +305,19 @@ button {
   box-shadow: var(--shadow-lg);
   transform: translateY(-120%);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.site-header.scrolled .nav-menu {
+  top: 64px;
 }
 
 .nav-menu.is-active {
   transform: translateY(0);
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -691,6 +713,7 @@ button {
 .lightbox-caption {
   padding: 16px 20px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   border-top: 1px solid var(--border-light);
@@ -724,6 +747,12 @@ button {
   justify-content: center;
   box-shadow: var(--shadow-md);
   z-index: 10;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.lightbox-close:hover {
+  background-color: var(--gold-light);
+  transform: scale(1.06);
 }
 
 .lightbox-nav-btn {
@@ -740,6 +769,12 @@ button {
   justify-content: center;
   z-index: 5;
   box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.lightbox-nav-btn:hover {
+  background-color: var(--gold-light);
+  transform: translateY(-50%) scale(1.06);
 }
 
 .lightbox-prev { left: 14px; }
@@ -1214,6 +1249,7 @@ button {
     position: static;
     transform: none;
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
     background-color: transparent;
     padding: 0;
@@ -1312,5 +1348,12 @@ button {
 @media (max-width: 1040px), (hover: none), (pointer: coarse) {
   .mouse-cursor {
     display: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .galeria-overlay {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(43, 36, 33, 0) 45%, rgba(43, 36, 33, 0.82) 100%);
   }
 }

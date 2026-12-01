@@ -72,6 +72,12 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleMenu(false);
       }
     });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 992 && navMenu.classList.contains('is-active')) {
+        toggleMenu(false);
+      }
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -108,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxTitle = document.getElementById('lightbox-title');
   const lightboxCategory = document.getElementById('lightbox-category');
+  const lightboxWhatsappCta = document.getElementById('lightbox-whatsapp-cta');
   const lightboxClose = document.getElementById('lightbox-close');
   const lightboxPrev = document.getElementById('lightbox-prev');
   const lightboxNext = document.getElementById('lightbox-next');
@@ -136,16 +143,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const imgEl = currentItem.querySelector('img');
     const titleEl = currentItem.querySelector('.galeria-item-title');
     const tagEl = currentItem.querySelector('.galeria-tag');
+    const itemTitle = titleEl ? titleEl.textContent.trim() : 'Trabalho Melany Rebeka';
 
     if (lightboxImg && imgEl) {
       lightboxImg.src = imgEl.src;
       lightboxImg.alt = imgEl.alt || 'Foto do trabalho';
     }
     if (lightboxTitle) {
-      lightboxTitle.textContent = titleEl ? titleEl.textContent : 'Trabalho Melany R.';
+      lightboxTitle.textContent = itemTitle;
     }
     if (lightboxCategory) {
       lightboxCategory.textContent = tagEl ? tagEl.textContent : 'Design de Unhas';
+    }
+    if (lightboxWhatsappCta) {
+      const msg = `Olá! Gostei do modelo "${itemTitle}" da galeria e gostaria de agendar um horário.`;
+      lightboxWhatsappCta.href = `https://wa.me/5583993779382?text=${encodeURIComponent(msg)}`;
     }
   };
 
@@ -195,6 +207,21 @@ document.addEventListener('DOMContentLoaded', () => {
       closeLightbox();
     }
   });
+
+  let touchStartX = 0;
+  lightbox?.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0]?.screenX || 0;
+  }, { passive: true });
+
+  lightbox?.addEventListener('touchend', (e) => {
+    if (!lightbox.classList.contains('is-open')) return;
+    const touchEndX = e.changedTouches[0]?.screenX || 0;
+    const delta = touchEndX - touchStartX;
+    if (Math.abs(delta) > 45) {
+      if (delta < 0) showLightboxItem(currentGalleryIndex + 1);
+      else showLightboxItem(currentGalleryIndex - 1);
+    }
+  }, { passive: true });
 
   document.addEventListener('keydown', (e) => {
     if (!lightbox || !lightbox.classList.contains('is-open')) return;
@@ -248,10 +275,26 @@ document.addEventListener('DOMContentLoaded', () => {
   /* --------------------------------------------------------------------------
      6. SCROLL SPY / NAVEGAÇÃO ATIVA
      -------------------------------------------------------------------------- */
-  const sections = document.querySelectorAll('section[id]');
+  const sections = document.querySelectorAll('section[id], footer[id]');
+
+  const setActiveNav = (id) => {
+    navLinks.forEach(link => {
+      if (link.getAttribute('href') === `#${id}`) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  };
 
   const highlightNav = () => {
     const scrollPos = window.scrollY + 120;
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+    if (nearBottom && sections.length > 0) {
+      setActiveNav(sections[sections.length - 1].getAttribute('id'));
+      return;
+    }
 
     sections.forEach(sec => {
       const top = sec.offsetTop;
@@ -259,18 +302,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const id = sec.getAttribute('id');
 
       if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach(link => {
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
-        });
+        setActiveNav(id);
       }
     });
   };
 
   window.addEventListener('scroll', highlightNav, { passive: true });
+  highlightNav();
 
   /* --------------------------------------------------------------------------
      7. MAGIC TRAILING CURSOR (DESKTOP)
