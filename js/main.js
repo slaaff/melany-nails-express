@@ -271,4 +271,61 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.addEventListener('scroll', highlightNav, { passive: true });
+
+  /* --------------------------------------------------------------------------
+     7. MAGIC TRAILING CURSOR (DESKTOP)
+     -------------------------------------------------------------------------- */
+  const cursorInner = document.querySelector('.cursor-inner');
+  const cursorOuter = document.querySelector('.cursor-outer');
+  const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (cursorInner && cursorOuter && supportsFinePointer && !prefersReducedMotion && window.innerWidth > 1040) {
+    let mouseX = -100;
+    let mouseY = -100;
+    let outerX = -100;
+    let outerY = -100;
+    let cursorVisible = false;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      if (!cursorVisible) {
+        outerX = mouseX;
+        outerY = mouseY;
+        cursorInner.style.visibility = 'visible';
+        cursorOuter.style.visibility = 'visible';
+        cursorVisible = true;
+      }
+
+      cursorInner.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      cursorInner.style.visibility = 'hidden';
+      cursorOuter.style.visibility = 'hidden';
+      cursorVisible = false;
+    });
+
+    const loopOuterCursor = () => {
+      outerX += (mouseX - outerX) * 0.15;
+      outerY += (mouseY - outerY) * 0.15;
+      cursorOuter.style.transform = `translate3d(${outerX}px, ${outerY}px, 0)`;
+      requestAnimationFrame(loopOuterCursor);
+    };
+    requestAnimationFrame(loopOuterCursor);
+
+    const hoverables = document.querySelectorAll('a, button, .galeria-item, .accordion-header, .filter-btn, .valor-item-link');
+    hoverables.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursorInner.classList.add('cursor-hover');
+        cursorOuter.classList.add('cursor-hover');
+      });
+      el.addEventListener('mouseleave', () => {
+        cursorInner.classList.remove('cursor-hover');
+        cursorOuter.classList.remove('cursor-hover');
+      });
+    });
+  }
 });
