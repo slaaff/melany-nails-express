@@ -311,7 +311,76 @@ document.addEventListener('DOMContentLoaded', () => {
   highlightNav();
 
   /* --------------------------------------------------------------------------
-     7. MAGIC TRAILING CURSOR (DESKTOP)
+     7. VÍDEOS / REELS DO INSTAGRAM SOB DEMANDA (LAZY EMBED)
+     -------------------------------------------------------------------------- */
+  const reelCovers = document.querySelectorAll('.reel-cover[data-reel-id]');
+
+  reelCovers.forEach(cover => {
+    cover.addEventListener('click', () => {
+      const reelId = cover.getAttribute('data-reel-id');
+      const wrap = cover.closest('.reel-frame-wrap');
+      if (!reelId || !wrap) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.instagram.com/reel/${encodeURIComponent(reelId)}/embed/`;
+      iframe.title = cover.getAttribute('data-reel-title') || 'Reel Melany Rebeka';
+      iframe.setAttribute('allowtransparency', 'true');
+      iframe.setAttribute('allowfullscreen', 'true');
+      iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');
+      iframe.loading = 'lazy';
+
+      wrap.innerHTML = '';
+      wrap.appendChild(iframe);
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+     8. MONTADOR DE AGENDAMENTO (PRÉ-ORÇAMENTO WHATSAPP)
+     -------------------------------------------------------------------------- */
+  const serviceSelect = document.getElementById('booking-service');
+  const shiftSelect = document.getElementById('booking-shift');
+  const extraCheckboxes = document.querySelectorAll('.booking-extra-checkbox');
+  const totalDisplay = document.getElementById('booking-total');
+  const bookingSendBtn = document.getElementById('booking-send-btn');
+
+  const updateBookingBuilder = () => {
+    if (!serviceSelect || !totalDisplay || !bookingSendBtn) return;
+
+    const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+    const basePrice = Number(selectedOption?.getAttribute('data-price') || 0);
+    const serviceName = selectedOption?.value || 'Alongamento molde F1';
+
+    let extrasTotal = 0;
+    const selectedExtras = [];
+
+    extraCheckboxes.forEach(cb => {
+      if (cb.checked) {
+        const price = Number(cb.getAttribute('data-price') || 0);
+        const label = cb.getAttribute('data-name') || cb.value;
+        extrasTotal += price;
+        selectedExtras.push(`${label} (R$ ${price})`);
+      }
+    });
+
+    const total = basePrice + extrasTotal;
+    totalDisplay.textContent = `R$ ${total}`;
+
+    const shift = shiftSelect?.value || 'A combinar';
+    const extrasText = selectedExtras.length > 0 ? `\nExtras: ${selectedExtras.join(', ')}` : '';
+    const message = `Olá, Melany! Gostaria de agendar:\nServiço: ${serviceName} (R$ ${basePrice})${extrasText}\nTurno de preferência: ${shift}\nValor estimado: R$ ${total}`;
+
+    bookingSendBtn.href = `https://wa.me/5583993779382?text=${encodeURIComponent(message)}`;
+  };
+
+  if (serviceSelect) {
+    serviceSelect.addEventListener('change', updateBookingBuilder);
+    shiftSelect?.addEventListener('change', updateBookingBuilder);
+    extraCheckboxes.forEach(cb => cb.addEventListener('change', updateBookingBuilder));
+    updateBookingBuilder();
+  }
+
+  /* --------------------------------------------------------------------------
+     9. MAGIC TRAILING CURSOR (DESKTOP)
      -------------------------------------------------------------------------- */
   const cursorInner = document.querySelector('.cursor-inner');
   const cursorOuter = document.querySelector('.cursor-outer');
@@ -354,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     requestAnimationFrame(loopOuterCursor);
 
-    const hoverables = document.querySelectorAll('a, button, .galeria-item, .accordion-header, .filter-btn, .valor-item-link');
+    const hoverables = document.querySelectorAll('a, button, select, .galeria-item, .accordion-header, .filter-btn, .valor-item-link, .reel-cover, .booking-extra-item');
     hoverables.forEach(el => {
       el.addEventListener('mouseenter', () => {
         cursorInner.classList.add('cursor-hover');

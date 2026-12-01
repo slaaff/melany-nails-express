@@ -1357,3 +1357,335 @@ footer[id] {
     background: linear-gradient(180deg, rgba(43, 36, 33, 0) 45%, rgba(43, 36, 33, 0.82) 100%);
   }
 }
+
+/* ==========================================================================
+   VÍDEOS & REELS REAIS DO INSTAGRAM (LAZY EMBED)
+   ========================================================================== */
+.reels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 20px;
+}
+
+.reel-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+.reel-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold-border);
+}
+
+.reel-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  background-color: #1F1916;
+  overflow: hidden;
+}
+
+.reel-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.reel-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+}
+
+.reel-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.76);
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+.reel-card:hover .reel-cover img {
+  transform: scale(1.05);
+  filter: brightness(0.65);
+}
+
+.reel-cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(33, 27, 24, 0.25) 0%, rgba(33, 27, 24, 0.86) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.reel-badge {
+  align-self: flex-start;
+  background-color: rgba(33, 27, 24, 0.78);
+  color: var(--gold-light);
+  border: 1px solid var(--gold-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.reel-play-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: auto;
+}
+
+.reel-play-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D4AF37 0%, #AA822A 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(170, 130, 42, 0.5);
+  transition: transform var(--transition-fast);
+}
+
+.reel-cover:hover .reel-play-btn {
+  transform: scale(1.1);
+}
+
+.reel-play-label {
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: rgba(33, 27, 24, 0.72);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.reel-cover-info h3 {
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.reel-cover-info p {
+  color: #E7DDD4;
+  font-size: 0.78rem;
+}
+
+.reel-card-footer {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.reel-ext-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.reel-ext-link:hover {
+  color: var(--gold-dark);
+}
+
+/* ==========================================================================
+   DIFERENCIAIS & DURABILIDADE
+   ========================================================================== */
+.diferenciais-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.diferencial-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.diferencial-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-border);
+  box-shadow: var(--shadow-md);
+}
+
+.diferencial-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--gold-light);
+  color: var(--gold-dark);
+  border: 1px solid var(--gold-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.diferencial-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.diferencial-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   MONTADOR DE AGENDAMENTO (PRÉ-ORÇAMENTO WHATSAPP)
+   ========================================================================== */
+.booking-builder {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 26px 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.booking-builder-header {
+  margin-bottom: 18px;
+}
+
+.booking-builder-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.booking-builder-header p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.booking-builder-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.booking-field label.booking-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.booking-select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.booking-select:focus {
+  outline: 2px solid var(--gold-primary);
+  border-color: var(--gold-primary);
+}
+
+.booking-extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.booking-extra-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.booking-extra-item:hover {
+  border-color: var(--gold-primary);
+  background-color: #FFFFFF;
+}
+
+.booking-extra-item input[type="checkbox"] {
+  accent-color: var(--gold-dark);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.booking-extra-price {
+  margin-left: auto;
+  color: var(--gold-dark);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.booking-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border-light);
+}
+
+.booking-total-wrap span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.booking-total-wrap strong {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  color: var(--gold-dark);
+}
+
+@media (min-width: 768px) {
+  .booking-builder-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+  }
+}
